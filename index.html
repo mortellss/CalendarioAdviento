@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#B3171F">
+  <title>Calendario de Adviento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- BARRA DE PROGRAMADORA (solo aparece en tu ordenador, nunca en la web publicada) -->
+  <aside id="barraProgramadora" class="barra-dev" hidden>
+    <strong>Modo programadora</strong>
+    <label>Simular el día
+      <select id="devDia"></select>
+    </label>
+    <label class="dev-check"><input type="checkbox" id="devTodos"> Desbloquear todas las cajas</label>
+    <button id="devReiniciar" class="dev-btn" type="button">Reiniciar progreso</button>
+  </aside>
+
+  <!-- PANTALLA DE BIENVENIDA -->
+  <section id="bienvenida" class="pantalla">
+    <h1>Calendario de Adviento</h1>
+    <p class="sub">BUENAS BUENAAAAAS</p>
+    <button id="entrarRegalos" class="btn">Ver los regalos jiji</button>
+  </section>
+
+  <!-- PANTALLA 2: calendario -->
+  <main id="panel" class="pantalla" hidden>
+    <header>
+      <h1>Calendario de Adviento</h1>
+      <p id="mensajeHoy"></p>
+      <button id="btnColeccion" class="btn btn-secundario"></button>
+    </header>
+    <div id="rejilla"></div>
+  </main>
+
+  <!-- COLECCIÓN DE PEGATINAS -->
+  <section id="coleccion" class="pantalla" hidden>
+    <header>
+      <h1>Mi colección</h1>
+      <p id="contadorPegatinas" class="sub"></p>
+    </header>
+    <div id="rejillaPegatinas"></div>
+    <button id="volverCalendario" class="btn btn-secundario">Volver al calendario</button>
+  </section>
+
+  <!-- CARTA / JUEGO / REGALO -->
+  <div id="modal" class="modal" hidden>
+    <div id="nieve" class="nieve" aria-hidden="true"></div>
+    <article class="papel" role="dialog" aria-modal="true" aria-labelledby="modalEtiqueta">
+      <button id="modalCerrar" class="cerrar" type="button" aria-label="Cerrar">&times;</button>
+      <p id="modalEtiqueta" class="etiqueta"></p>
+      <div id="modalTexto" class="texto"></div>
+      <div id="modalJuego" class="juego" hidden></div>
+      <div id="modalResultado" class="resultado" hidden></div>
+      <div id="modalExtra" class="extra" hidden></div>
+      <div id="modalPegatina" class="modal-pegatina" hidden></div>
+      <div class="acciones">
+        <button id="modalBtn" class="btn"></button>
+        <button id="modalReintentar" class="btn btn-secundario" hidden>Probar otra vez</button>
+        <button id="modalOmitir" class="enlace-omitir" hidden>Omitir juego</button>
+      </div>
+    </article>
+  </div>
+
+  <script src="js/contenido.js"></script>
+  <script src="js/juegos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
